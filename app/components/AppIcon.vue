@@ -25,6 +25,7 @@ import {
   CircleAlert,
   Wallet,
   CircleUserRound,
+  FileText,
 } from '@lucide/vue'
 const icons = {
   arrow: ArrowLeft,
@@ -52,6 +53,7 @@ const icons = {
   alert: CircleAlert,
   wallet: Wallet,
   profile: CircleUserRound,
+  file: FileText,
 }
 defineProps<{ name: keyof typeof icons; size?: number }>()
 </script>

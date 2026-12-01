@@ -29,7 +29,7 @@ async function saved() {
   success.value =
     type === 'product'
       ? 'محصول جدید ذخیره شد.'
-      : 'پیش‌نویس کمپین ذخیره شد؛ برای نمایش عمومی، آن را منتشر کنید.'
+      : 'پیش‌نویس جشنواره ذخیره شد؛ برای نمایش عمومی، آن را منتشر کنید.'
   await refresh()
 }
 async function publish(campaign: Campaign) {
@@ -38,7 +38,7 @@ async function publish(campaign: Campaign) {
   success.value = ''
   try {
     await request(`/campaigns/${campaign.id}/publish/`, 'POST')
-    success.value = 'کمپین منتشر شد و خریداران می‌توانند رزرو کنند.'
+    success.value = 'جشنواره منتشر شد و مشتریان می‌توانند خرید کنند.'
     await refresh()
   } catch (e) {
     actionError.value = (e as Error).message
@@ -71,7 +71,7 @@ async function changePage(delta: number) {
   <div class="container page">
     <div class="section-heading">
       <div>
-        <div class="section-kicker">فضای کار تولیدکننده</div>
+        <div class="section-kicker">فضای کار برند و فروشنده</div>
         <h1 style="font-size: 2rem">پنل فروشنده</h1>
         <p v-if="user?.role === 'seller'">{{ user.display_name }}؛ از محصول خوب تا یک خرید جمعی.</p>
       </div>
@@ -82,14 +82,14 @@ async function changePage(delta: number) {
         >
           <AppIcon name="plus" :size="17" /> محصول جدید</button
         ><button class="button compact" @click="form = form === 'campaign' ? '' : 'campaign'">
-          <AppIcon name="plus" :size="17" /> کمپین جدید
+          <AppIcon name="plus" :size="17" /> جشنوارهٔ جدید
         </button>
       </div>
     </div>
     <div v-if="ready && (!user || user.role !== 'seller')" class="empty-state">
       <AppIcon name="sprout" :size="38" />
       <h2>محصول خوبت را به جمع ما بیاور</h2>
-      <p>برای مدیریت محصولات و کمپین‌ها با حساب فروشنده وارد شوید.</p>
+      <p>برای مدیریت محصولات و جشنواره‌های فروش با حساب فروشنده وارد شوید.</p>
       <NuxtLink to="/auth?redirect=/seller" class="button">ورود به حساب فروشنده</NuxtLink
       ><NuxtLink to="/auth?mode=signup&amp;redirect=/seller" class="text-link"
         >ساخت حساب جدید</NuxtLink
@@ -114,7 +114,7 @@ async function changePage(delta: number) {
           <span><AppIcon name="users" /></span>
           <div>
             <strong>{{ number(data?.campaigns.count || 0) }}</strong
-            ><small>کمپین شما</small>
+            ><small>جشنواره‌های شما</small>
           </div>
         </div>
         <div class="summary-card">
@@ -138,7 +138,7 @@ async function changePage(delta: number) {
           :aria-pressed="tab === 'campaigns'"
           @click="tab = 'campaigns'"
         >
-          کمپین‌ها</button
+          جشنواره‌ها</button
         ><button
           :class="{ selected: tab === 'products' }"
           :aria-pressed="tab === 'products'"
@@ -157,20 +157,20 @@ async function changePage(delta: number) {
         v-if="data && !loading && !error"
       >
         <template v-if="tab === 'campaigns'">
-          <LoadState :empty="!data.campaigns.results.length" title="اولین کمپینت را بساز" />
+          <LoadState :empty="!data.campaigns.results.length" title="اولین جشنواره‌ات را بساز" />
           <div
             v-if="data.campaigns.results.length"
             class="table-wrap"
             tabindex="0"
             role="region"
-            aria-label="جدول کمپین‌های فروشنده"
+            aria-label="جدول جشنواره‌های فروشنده"
           >
             <table>
               <thead>
                 <tr>
-                  <th>کمپین</th>
+                  <th>جشنواره</th>
                   <th>وضعیت</th>
-                  <th>پیشرفت حدنصاب</th>
+                  <th>ظرفیت فروخته‌شده</th>
                   <th>مهلت</th>
                   <th>عملیات</th>
                 </tr>
@@ -191,7 +191,7 @@ async function changePage(delta: number) {
                       :disabled="busy !== null"
                       @click="publish(campaign)"
                     >
-                      {{ busy === campaign.id ? 'در حال انتشار…' : 'انتشار کمپین' }}</button
+                      {{ busy === campaign.id ? 'در حال انتشار…' : 'انتشار جشنواره' }}</button
                     ><NuxtLink v-else :to="`/campaigns/${campaign.id}`" class="text-link"
                       >مشاهده</NuxtLink
                     >
@@ -229,7 +229,7 @@ async function changePage(delta: number) {
         ><template v-else>
           <LoadState
             :empty="!data.orders.length"
-            title="پس از موفقیت کمپین، سفارش‌ها اینجا نمایش داده می‌شوند"
+            title="پس از نهایی‌شدن جشنواره، سفارش‌ها اینجا نمایش داده می‌شوند"
           />
           <article v-for="order in data.orders" :key="order.id" class="account-order">
             <div>

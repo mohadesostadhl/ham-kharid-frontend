@@ -70,7 +70,7 @@ watch(() => user.value?.id, refresh)
         <WalletPanel v-if="wallet && !error" :wallet="wallet" @updated="refresh" />
       </template>
       <p v-else class="alert info">
-        کیف پول برای خرید و مخصوص حساب خریدار است. مدیریت محصولات و سفارش‌ها در پنل فروشنده انجام
+        کیف پول برای خرید مصرف‌کننده است. مدیریت محصولات، جشنواره‌ها و سفارش‌ها در پنل فروشنده انجام
         می‌شود.
       </p>
     </template>

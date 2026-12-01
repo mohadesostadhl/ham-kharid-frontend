@@ -83,7 +83,7 @@ async function cancel() {
           <span><AppIcon name="users" /></span>
           <div>
             <strong>{{ number(data?.reservations.length || 0) }}</strong
-            ><small>همراهی در کمپین‌ها</small>
+            ><small>خرید از جشنواره‌ها</small>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@ async function cancel() {
               </p>
               <p v-if="reservation.status === 'active' && reservation.paid_amount">
                 پرداخت از کیف پول: {{ money(reservation.paid_amount) }} تومان · در انتظار نتیجهٔ
-                کمپین
+                جشنواره
               </p>
               <p
                 v-else-if="reservation.status === 'cancelled' || reservation.status === 'released'"

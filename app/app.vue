@@ -18,8 +18,8 @@ onMounted(async () => {
   <div class="site-shell">
     <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
     <div class="announcement">
-      <span class="announcement-dot"></span> انتخاب‌های خوب، وقتی با هم باشیم
-      <span class="announcement-separator">/</span> مستقیم از تولیدکننده
+      <span class="announcement-dot"></span> جشنواره‌های محدود، انتخاب‌های خوب
+      <span class="announcement-separator">/</span> مستقیم از برندها
     </div>
     <header class="site-header">
       <div class="container header-inner">
@@ -29,7 +29,7 @@ onMounted(async () => {
         >
         <nav class="desktop-nav" aria-label="ناوبری اصلی">
           <NuxtLink to="/" :class="{ active: route.path === '/' }">کشف خریدها</NuxtLink
-          ><NuxtLink to="/how-it-works">چطور کار می‌کند؟</NuxtLink
+          ><NuxtLink to="/how-it-works">راهنمای جشنواره</NuxtLink
           ><NuxtLink to="/business" :class="{ active: route.path === '/business' }"
             >پروندهٔ تحلیلی کسب‌وکار</NuxtLink
           ><NuxtLink v-if="user?.role === 'seller'" to="/seller">پنل فروشنده</NuxtLink>
@@ -90,11 +90,11 @@ onMounted(async () => {
           </p>
         </div>
         <div>
-          <strong>با هم خرید کنیم</strong><NuxtLink to="/">کشف کمپین‌ها</NuxtLink
-          ><NuxtLink to="/how-it-works">راهنمای خرید گروهی</NuxtLink>
+          <strong>برای خریداران</strong><NuxtLink to="/">کشف جشنواره‌ها</NuxtLink
+          ><NuxtLink to="/how-it-works">چطور خرید کنیم؟</NuxtLink>
         </div>
         <div>
-          <strong>برای تولیدکننده‌ها</strong><NuxtLink to="/seller">مدیریت فروشگاه</NuxtLink
+          <strong>برای برندها و فروشندگان</strong><NuxtLink to="/seller">مدیریت جشنواره‌ها</NuxtLink
           ><NuxtLink to="/auth?mode=signup">پیوستن به هم‌خرید</NuxtLink>
         </div>
         <div class="footer-note">

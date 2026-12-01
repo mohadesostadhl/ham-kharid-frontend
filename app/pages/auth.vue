@@ -49,7 +49,7 @@ function toggle() {
       <section class="auth-story">
         <div class="eyebrow">به جمع هم‌خرید خوش آمدی</div>
         <h2>یک همراهی ساده،<br />یک خرید بهتر.</h2>
-        <p>همراه کسانی شو که به کیفیت، تولیدکنندهٔ محلی و قیمت منصفانه اهمیت می‌دهند.</p>
+        <p>همراه کسانی شو که کالاهای باکیفیت را با قیمت عمده و تعداد کمتر می‌خواهند.</p>
         <ProductArt visual="olive" />
         <div class="hero-assurance">
           <span><AppIcon name="shield" :size="17" /> شفاف و ساده</span
@@ -63,7 +63,7 @@ function toggle() {
           {{
             signup
               ? 'برای شروع، یک حساب خریدار یا فروشنده بساز.'
-              : 'وارد شو و خریدهای گروهی‌ات را دنبال کن.'
+              : 'وارد شو و جشنواره‌ها و سفارش‌هایت را دنبال کن.'
           }}
         </p>
         <p v-if="error" class="alert error" role="alert">{{ error }}</p>
@@ -74,7 +74,7 @@ function toggle() {
               autocomplete="name"
               required
               maxlength="100"
-              placeholder="نام شما یا فروشگاه" /></label
+              placeholder="نام شما یا برند" /></label
           ><label class="field"
             >نام کاربری<input
               v-model="username"
@@ -98,8 +98,8 @@ function toggle() {
             /><small v-if="signup">حداقل ۸ کاراکتر؛ از رمزهای رایج استفاده نکنید.</small></label
           ><label v-if="signup" class="field"
             >می‌خواهم…<select v-model="role">
-              <option value="buyer">خرید گروهی انجام بدهم</option>
-              <option value="seller">محصولاتم را بفروشم</option>
+              <option value="buyer">به‌عنوان مصرف‌کننده خرید کنم</option>
+              <option value="seller">محصولات برندم را بفروشم</option>
             </select></label
           ><button class="button full" :disabled="busy">
             {{ busy ? 'در حال انجام…' : signup ? 'ساخت حساب' : 'ورود به حساب'

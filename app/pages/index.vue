@@ -33,21 +33,20 @@ const campaigns = computed(() => data.value?.results || [])
   <div class="container">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow">قدرتِ با هم خریدن</div>
-        <h1>انتخاب تو،<br />همراهی ما، <em>قیمت بهتر.</em></h1>
+        <div class="eyebrow">جشنواره‌های محدود، قیمت‌های عمده</div>
+        <h1>خرید هوشمند تو،<br />از برندهای خوب، <em>با قیمت بهتر.</em></h1>
         <p>
-          محصولات خوب را مستقیم از تولیدکننده کشف کن.<br />وقتی تعدادمان بیشتر شود، سهم هر کدام‌مان
-          کمتر می‌شود.
+          کالاهای محبوب برندها را در جشنواره‌های محدود کشف کن.<br />تعداد عرضه محدود است، اما قیمت برای خرید تکی هم عمده محاسبه می‌شود.
         </p>
-        <p class="hero-audience"><strong>برای چه کسانی؟</strong> فروشگاه‌های کوچک، خرده‌فروشان و کسب‌وکارهای نوپا با خریدهای تکرارشونده و کم‌حجم.</p>
+        <p class="hero-audience"><strong>برای چه کسانی؟</strong> مصرف‌کنندگان نهایی که می‌خواهند کالاهای باکیفیت را با قیمت عمده و تعداد کمتر بخرند.</p>
         <div class="button-row">
           <a class="button" href="#campaigns"
-            >کشف خریدهای گروهی <AppIcon name="arrow" :size="19" /></a
-          ><NuxtLink class="button secondary" to="/how-it-works">چطور کار می‌کند؟</NuxtLink>
+            >کشف جشنواره‌ها <AppIcon name="arrow" :size="19" /></a
+          ><NuxtLink class="button secondary" to="/how-it-works">چطور خرید کنیم؟</NuxtLink>
         </div>
         <div class="hero-assurance">
-          <span><AppIcon name="shield" :size="16" /> بازگشت وجه در خرید ناموفق</span
-          ><span><AppIcon name="leaf" :size="16" /> مستقیم از تولیدکننده</span>
+          <span><AppIcon name="shield" :size="16" /> بازگشت اعتبار در جشنواره ناموفق</span
+          ><span><AppIcon name="leaf" :size="16" /> عرضه مستقیم از برند</span>
         </div>
       </div>
       <div class="hero-visual">
@@ -64,27 +63,27 @@ const campaigns = computed(() => data.value?.results || [])
         </div>
         <div class="hero-mini-card">
           <div class="mini-top">
-            <strong>یک قدم تا خرید بهتر</strong><span>نمونهٔ خرید گروهی</span>
+            <strong>یک قدم تا خرید بهتر</strong><span>نمونهٔ جشنواره محدود</span>
           </div>
           <div class="mini-progress"></div>
-          <p>در پایان مهلت، با تکمیل حدنصاب خرید قطعی می‌شود.</p>
+          <p>تا پایان مهلت و تا زمان اتمام موجودی، قیمت جشنواره فعال است.</p>
         </div>
       </div>
     </section>
     <div class="trust-strip">
       <div>
         <AppIcon name="sprout" :size="29" /><span
-          ><strong>از دست تولیدکننده</strong><small>انتخاب‌های محلی، بدون واسطه</small></span
+          ><strong>از برندهای منتخب</strong><small>عرضه مستقیم و شفاف</small></span
         >
       </div>
       <div>
         <AppIcon name="users" :size="29" /><span
-          ><strong>قدرت خرید جمعی</strong><small>تعداد بیشتر، قیمت بهتر</small></span
+          ><strong>قیمت عمده برای خرید تکی</strong><small>بدون نیاز به خرید تعداد بالا</small></span
         >
       </div>
       <div>
         <AppIcon name="shield" :size="29" /><span
-          ><strong>همه‌چیز شفاف</strong><small>قیمت، حدنصاب و زمان مشخص</small></span
+          ><strong>همه‌چیز شفاف</strong><small>قیمت، ظرفیت و زمان مشخص</small></span
         >
       </div>
     </div>
@@ -92,10 +91,10 @@ const campaigns = computed(() => data.value?.results || [])
       <div class="section-heading">
         <div>
           <div class="section-kicker">انتخاب‌های این روزها</div>
-          <h2>خرید خوب، با همراهی هم</h2>
-          <p>به یک خرید گروهی بپیوند؛ از همین‌جا شروع کن.</p>
+          <h2>جشنواره‌های محدود، انتخاب‌های جذاب</h2>
+          <p>محصول مورد علاقه‌ات را پیدا کن و قبل از پایان جشنواره بخر.</p>
         </div>
-        <span v-if="data" class="seller-caption">{{ number(data.count) }} کمپین</span>
+        <span v-if="data" class="seller-caption">{{ number(data.count) }} جشنواره</span>
       </div>
       <div class="catalog-toolbar">
         <div class="category-tabs" role="group" aria-label="دسته‌بندی محصولات">
@@ -115,7 +114,7 @@ const campaigns = computed(() => data.value?.results || [])
           ><AppIcon name="search" :size="18" /><input
             v-model="search"
             type="search"
-            aria-label="جست‌وجوی کمپین"
+            aria-label="جست‌وجوی جشنواره"
             placeholder="دنبال چی می‌گردی؟"
         /></label>
       </div>
@@ -145,9 +144,9 @@ const campaigns = computed(() => data.value?.results || [])
     <section class="seller-banner">
       <div>
         <div class="eyebrow">برای کسانی که با عشق تولید می‌کنند</div>
-        <h2>محصول خوب تو، خریدارهای خوب ما.</h2>
+        <h2>محصول خوب تو، مشتری‌های خوب ما.</h2>
         <p>
-          کمپین خودت را بساز، حدنصاب فروش را تعیین کن و با یک جمع همراه، فروش مطمئن‌تری را تجربه کن.
+          جشنوارهٔ محصولت را بساز، تعداد و قیمت محدود را تعیین کن و به مشتریان بیشتری دسترسی پیدا کن.
         </p>
       </div>
       <NuxtLink to="/seller" class="button light"
@@ -158,25 +157,25 @@ const campaigns = computed(() => data.value?.results || [])
       <div class="section-heading">
         <div>
           <div class="section-kicker">ساده‌تر از چیزی که فکر می‌کنی</div>
-          <h2>از انتخاب تا یک خرید موفق</h2>
+          <h2>از انتخاب تا دریافت خرید</h2>
         </div>
         <NuxtLink to="/how-it-works">راهنمای خرید <AppIcon name="arrow" :size="16" /></NuxtLink>
       </div>
       <div class="step-grid">
         <div class="step">
           <div class="step-number"><span>۰۱</span><AppIcon name="search" :size="25" /></div>
-          <h3>یک انتخاب خوب پیدا کن</h3>
-          <p>محصول، قیمت گروهی و مهلت را ببین؛ انتخابی که دوست داری را پیدا کن.</p>
+          <h3>یک جشنواره خوب پیدا کن</h3>
+          <p>محصول، قیمت عمده، ظرفیت محدود و مهلت را ببین؛ انتخابت را پیدا کن.</p>
         </div>
         <div class="step">
           <div class="step-number"><span>۰۲</span><AppIcon name="users" :size="25" /></div>
-          <h3>سهم خودت را رزرو کن</h3>
-          <p>کیف پول نمایشی را شارژ کن، تعداد را انتخاب کن و سهمت را رزرو کن.</p>
+          <h3>تعداد دلخواهت را بخر</h3>
+          <p>کیف پول نمایشی را شارژ کن، تعداد را انتخاب کن و خریدت را ثبت کن.</p>
         </div>
         <div class="step">
           <div class="step-number"><span>۰۳</span><AppIcon name="package" :size="25" /></div>
-          <h3>با هم به حدنصاب برسیم</h3>
-          <p>در پایان مهلت، با تکمیل حدنصاب، رزروها به سفارش تبدیل می‌شوند.</p>
+          <h3>قبل از پایان جشنواره اقدام کن</h3>
+          <p>با رسیدن به ظرفیت یا پایان مهلت، جشنواره بسته و سفارش‌ها نهایی می‌شوند.</p>
         </div>
       </div>
     </section>

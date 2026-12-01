@@ -36,10 +36,10 @@ async function submit() {
 <template>
   <section class="panel">
     <div class="section-heading">
-      <h2>ساخت کمپین جدید</h2>
+      <h2>ساخت جشنوارهٔ فروش جدید</h2>
       <button
         class="icon-button"
-        aria-label="بستن فرم کمپین"
+        aria-label="بستن فرم جشنواره"
         :disabled="busy"
         @click="emit('close')"
       >
@@ -47,14 +47,14 @@ async function submit() {
       </button>
     </div>
     <p class="alert info">
-      کمپین به‌صورت پیش‌نویس ذخیره می‌شود. پس از بررسی، آن را منتشر کنید. پس از انتشار، قیمت و شرایط
+      جشنواره به‌صورت پیش‌نویس ذخیره می‌شود. پس از بررسی، آن را منتشر کنید. پس از انتشار، قیمت و شرایط
       ثابت می‌مانند.
     </p>
     <p v-if="!products.length" class="alert info">ابتدا یک محصول اضافه کنید.</p>
     <p v-if="error" class="alert error" role="alert">{{ error }}</p>
     <form class="form-grid" @submit.prevent="submit">
       <label class="field"
-        >عنوان کمپین<input
+        >عنوان جشنواره<input
           v-model="form.title"
           required
           maxlength="160"
@@ -67,7 +67,7 @@ async function submit() {
           </option>
         </select></label
       ><label class="field"
-        >قیمت گروهی (تومان)<input
+        >قیمت جشنواره (تومان)<input
           v-model.number="form.group_price"
           type="number"
           dir="ltr"
@@ -76,7 +76,7 @@ async function submit() {
           required
         /><small>کمتر از قیمت تکی محصول</small></label
       ><label class="field"
-        >حدنصاب تعداد<input
+        >حداقل عرضه<input
           v-model.number="form.min_quantity"
           type="number"
           dir="ltr"

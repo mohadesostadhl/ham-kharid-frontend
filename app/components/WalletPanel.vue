@@ -48,7 +48,7 @@ async function topUp() {
         <strong>{{ money(wallet.balance) }}</strong> <span>تومان</span>
       </p>
       <p>موجودی قابل استفاده برای رزرو خریدها</p>
-      <small>با لغو رزرو یا ناموفق شدن کمپین، مبلغ پرداخت‌شده به همین کیف پول برمی‌گردد.</small>
+      <small>با لغو خرید یا ناموفق شدن جشنواره، مبلغ پرداخت‌شده به همین کیف پول برمی‌گردد.</small>
     </div>
     <div class="wallet-topup">
       <form v-if="wallet.fake_top_up_enabled" class="form-stack" @submit.prevent="topUp">

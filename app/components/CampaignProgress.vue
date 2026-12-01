@@ -8,7 +8,7 @@ defineProps<{ campaign: Campaign }>()
     <div class="progress-label">
       <span
         ><strong>{{ number(campaign.reserved_quantity) }}</strong> از
-        {{ number(campaign.min_quantity) }} {{ campaign.product.unit }}</span
+        {{ number(campaign.capacity) }} {{ campaign.product.unit }} ظرفیت فروخته‌شده</span
       ><strong>{{ number(campaign.progress) }}٪</strong>
     </div>
     <div
@@ -17,7 +17,7 @@ defineProps<{ campaign: Campaign }>()
       :aria-valuenow="campaign.progress"
       aria-valuemin="0"
       aria-valuemax="100"
-      aria-label="پیشرفت تا حدنصاب"
+      aria-label="پیشرفت ظرفیت فروش"
     >
       <span :style="{ width: `${campaign.progress}%` }"></span>
     </div>
