@@ -13,10 +13,10 @@ export function remaining(value: string) {
 }
 export const statusLabels: Record<string, string> = {
   draft: 'پیش‌نویس',
-  active: 'در حال جمع‌آوری',
-  funded: 'حدنصاب تکمیل شد',
+  active: 'جشنواره فعال',
+  funded: 'ظرفیت هدف تکمیل شد',
   successful: 'خرید موفق',
-  failed: 'حدنصاب تکمیل نشد',
+  failed: 'جشنواره نهایی نشد',
   cancelled: 'لغوشده',
   converted: 'تبدیل به سفارش',
   released: 'آزادشده',

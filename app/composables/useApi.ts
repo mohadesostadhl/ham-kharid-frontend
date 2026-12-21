@@ -2,6 +2,8 @@ import { useState } from '#imports'
 import { $fetch } from 'ofetch'
 import type { AuthState, User } from '~/types'
 
+let sessionRequest: Promise<void> | null = null
+
 function message(value: unknown): string {
   if (typeof value === 'string') return value
   if (Array.isArray(value)) return value.map(message).join(' ')
@@ -15,6 +17,13 @@ export function useApi() {
   const csrf = useState('csrf', () => '')
   const ready = useState('session-ready', () => false)
   async function session() {
+    if (sessionRequest) return sessionRequest
+    sessionRequest = loadSession().finally(() => {
+      sessionRequest = null
+    })
+    return sessionRequest
+  }
+  async function loadSession() {
     const data = await $fetch<AuthState>(`${apiBase}/auth/session/`, {
       credentials: 'include',
     })
@@ -36,19 +45,21 @@ export function useApi() {
         headers: method === 'POST' ? { 'X-CSRFToken': csrf.value } : {},
       })
     } catch (error: unknown) {
-      const data = (error as { data?: { errors?: unknown } }).data
-      throw new Error(message(data?.errors))
+      const data = (error as { data?: { errors?: unknown; detail?: unknown } }).data
+      throw new Error(message(data?.errors || data?.detail))
     }
   }
   async function authenticate(path: 'login' | 'signup', body: object) {
     const result = await request<AuthState>(`/auth/${path}/`, 'POST', body)
     user.value = result.user
     csrf.value = result.csrf_token
+    ready.value = true
   }
   async function logout() {
     const result = await request<AuthState>('/auth/logout/', 'POST')
     user.value = null
     csrf.value = result.csrf_token
+    ready.value = true
   }
   return { user, ready, session, request, authenticate, logout }
 }

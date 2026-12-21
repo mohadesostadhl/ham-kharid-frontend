@@ -18,14 +18,15 @@ export default defineNuxtConfig({
       meta: [
         {
           name: 'description',
-          content: 'بازار خرید گروهی مستقیم از تولیدکننده؛ شفاف، ساده و به‌صرفه.',
+          content: 'جشنواره‌های محدود برندها؛ خرید مصرف‌کننده با تعداد کم و قیمت عمده.',
         },
       ],
     },
   },
   routeRules: {
-    ...(process.env.API_UPSTREAM
-      ? { '/api/**': { proxy: `${process.env.API_UPSTREAM}/api/**` } }
+    ...(process.env.API_UPSTREAM ||
+    (process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:8000' : '')
+      ? { '/api/**': { proxy: `${process.env.API_UPSTREAM || 'http://127.0.0.1:8000'}/api/**` } }
       : {}),
   },
   runtimeConfig: {

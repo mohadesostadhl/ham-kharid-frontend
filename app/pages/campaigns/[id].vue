@@ -48,7 +48,9 @@ const maxQuantity = computed(() =>
 )
 const unitPrice = computed(() => existing.value?.unit_price || campaign.value?.group_price || 0)
 const total = computed(() => unitPrice.value * quantity.value)
-const saving = computed(() => campaign.value ? (campaign.value.product.retail_price - unitPrice.value) * quantity.value : 0)
+const saving = computed(() =>
+  campaign.value ? (campaign.value.product.retail_price - unitPrice.value) * quantity.value : 0,
+)
 const insufficient = computed(() => buyerData.value && buyerData.value.wallet.balance < total.value)
 watch(maxQuantity, (maximum) => {
   quantity.value = Math.max(1, Math.min(quantity.value, maximum))
@@ -69,6 +71,14 @@ const open = computed(
 )
 async function reserve() {
   if (!campaign.value || busy.value) return
+  if (
+    !Number.isInteger(quantity.value) ||
+    quantity.value < 1 ||
+    quantity.value > maxQuantity.value
+  ) {
+    formError.value = 'تعداد باید عدد صحیح و در محدودهٔ ظرفیت باقی‌مانده باشد.'
+    return
+  }
   busy.value = true
   formError.value = ''
   success.value = ''
@@ -89,12 +99,16 @@ async function reserve() {
   <div class="container page">
     <div class="breadcrumb">
       <NuxtLink to="/">کشف خریدها</NuxtLink><AppIcon name="chevron" :size="14" /><span>{{
-            campaign?.title || 'جزئیات جشنواره'
+        campaign?.title || 'جزئیات جشنواره'
       }}</span>
     </div>
-    <LoadState :loading="loading" :error="error" :empty="!campaign && !loading && !error" title="جشنواره پیدا نشد" @retry="refresh" /><template
-      v-if="campaign && !loading && !error"
-    >
+    <LoadState
+      :loading="loading"
+      :error="error"
+      :empty="!campaign && !loading && !error"
+      title="جشنواره پیدا نشد"
+      @retry="refresh"
+    /><template v-if="campaign && !loading && !error">
       <div class="detail-grid">
         <div>
           <div class="detail-art"><ProductArt :visual="campaign.product.visual" large /></div>
@@ -175,7 +189,14 @@ async function reserve() {
                     @click="quantity++"
                   >
                     <AppIcon name="plus" :size="16" /></button
-                  ><input v-model.number="quantity" aria-label="تعداد رزرو" class="quantity-input" type="number" min="1" :max="maxQuantity" />
+                  ><input
+                    v-model.number="quantity"
+                    aria-label="تعداد رزرو"
+                    class="quantity-input"
+                    type="number"
+                    min="1"
+                    :max="maxQuantity"
+                  />
                   ><button
                     aria-label="کاهش تعداد"
                     :disabled="quantity <= 1 || busy"
@@ -184,8 +205,13 @@ async function reserve() {
                     <AppIcon name="minus" :size="16" />
                   </button>
                 </div>
-                <button class="button secondary" :disabled="busy || !buyerData" @click="quoteVisible = !quoteVisible">
-                  {{ quoteVisible ? 'بستن پیش‌فاکتور' : 'مشاهده پیش‌فاکتور' }}<AppIcon name="file" :size="18" />
+                <button
+                  class="button secondary"
+                  :disabled="busy || !buyerData"
+                  @click="quoteVisible = !quoteVisible"
+                >
+                  {{ quoteVisible ? 'بستن پیش‌فاکتور' : 'مشاهده پیش‌فاکتور'
+                  }}<AppIcon name="file" :size="18" />
                 </button>
                 <button
                   class="button"
@@ -197,10 +223,23 @@ async function reserve() {
                 </button>
               </div>
               <div v-if="quoteVisible" class="pre-invoice" aria-live="polite">
-                <div><span>پیش‌فاکتور نمایشی</span><strong>{{ campaign.title }}</strong></div>
-                <div><span>{{ number(quantity) }} {{ campaign.product.unit }} × {{ money(unitPrice) }}</span><strong>{{ money(total) }} تومان</strong></div>
-                <div><span>صرفه‌جویی نسبت به خرید تکی</span><strong class="saving">{{ money(saving) }} تومان</strong></div>
-                <small>این پیش‌فاکتور برای استعلام و مقایسه است؛ ثبت نهایی با دکمهٔ رزرو انجام می‌شود و پرداخت واقعی ندارد.</small>
+                <div>
+                  <span>پیش‌فاکتور نمایشی</span><strong>{{ campaign.title }}</strong>
+                </div>
+                <div>
+                  <span
+                    >{{ number(quantity) }} {{ campaign.product.unit }} ×
+                    {{ money(unitPrice) }}</span
+                  ><strong>{{ money(total) }} تومان</strong>
+                </div>
+                <div>
+                  <span>صرفه‌جویی نسبت به خرید تکی</span
+                  ><strong class="saving">{{ money(saving) }} تومان</strong>
+                </div>
+                <small
+                  >این پیش‌فاکتور برای استعلام و مقایسه است؛ ثبت نهایی با دکمهٔ رزرو انجام می‌شود و
+                  پرداخت واقعی ندارد.</small
+                >
               </div>
               <p v-if="insufficient && maxQuantity > 0" class="alert info">
                 موجودی کافی نیست؛ ابتدا
@@ -216,8 +255,8 @@ async function reserve() {
             /></NuxtLink>
             <p v-else class="alert info">برای رزرو، با حساب خریدار وارد شوید.</p>
             <small
-              >سقف خرید هر مشتری {{ number(campaign.buyer_limit) }} {{ campaign.product.unit }} · پرداخت
-              از کیف پول نمایشی</small
+              >سقف خرید هر مشتری {{ number(campaign.buyer_limit) }} {{ campaign.product.unit }} ·
+              پرداخت از کیف پول نمایشی</small
             >
           </div>
           <div v-else class="alert info" role="status">
@@ -239,19 +278,18 @@ async function reserve() {
             نمی‌شود.
           </li>
           <li>
-            مهلت جشنواره: {{ date(campaign.deadline) }}. حداقل عرضه: {{ number(campaign.min_quantity) }}
-            {{ campaign.product.unit }}؛ ظرفیت محدود: {{ number(campaign.capacity) }}
-            {{ campaign.product.unit }}.
+            مهلت جشنواره: {{ date(campaign.deadline) }}. حداقل عرضه:
+            {{ number(campaign.min_quantity) }} {{ campaign.product.unit }}؛ ظرفیت محدود:
+            {{ number(campaign.capacity) }} {{ campaign.product.unit }}.
+          </li>
+          <li>تا پیش از پایان مهلت می‌توانید خرید فعال خود را در «خریدهای من» لغو کنید.</li>
+          <li>
+            پس از پایان مهلت و پردازش جشنواره، سفارش‌های موفق ایجاد می‌شوند؛ در غیر این صورت خریدها
+            آزاد می‌شوند و مبلغ پرداخت‌شده به کیف پول برمی‌گردد.
           </li>
           <li>
-            تا پیش از پایان مهلت می‌توانید خرید فعال خود را در «خریدهای من» لغو کنید.
-          </li>
-          <li>
-            پس از پایان مهلت و پردازش جشنواره، سفارش‌های موفق ایجاد می‌شوند؛ در غیر این صورت خریدها آزاد می‌شوند و مبلغ پرداخت‌شده به کیف پول برمی‌گردد.
-          </li>
-          <li>
-            مبلغ هنگام خرید کسر می‌شود و در موفقیت جشنواره دوباره پرداخت نمی‌کنید. هماهنگی ارسال خارج
-            از این نسخه انجام می‌شود.
+            مبلغ هنگام خرید کسر می‌شود و در موفقیت جشنواره دوباره پرداخت نمی‌کنید. هماهنگی ارسال
+            خارج از این نسخه انجام می‌شود.
           </li>
         </ul>
       </section>
