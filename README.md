@@ -36,3 +36,20 @@ is fictional; no banking or card details are used.
 
 The backend repository contains the shared `docs/` directory, including the setup,
 API, design system, and testing guides. No hosting or remote publishing is configured.
+
+# Final delivery
+
+The B2C marketplace and business dossier are at `/` and `/business`.
+Trust, privacy and cancellation policies are at `/policies`.
+For all four phases, role accounts, admin setup and the eight-minute defense path,
+read `../backend/docs/FINAL_DELIVERY.md`. AI assistance is disclosed in
+`AI_DISCLOSURE.md`.
+
+Development API proxy defaults to `http://127.0.0.1:8000`; run Django and Nuxt
+using `127.0.0.1` consistently. Production should set `API_UPSTREAM` to the
+backend origin and retain `NUXT_PUBLIC_API_BASE_URL=/api` to avoid third-party
+session-cookie restrictions. Keep CORS/CSRF trusted origins configured on Django.
+
+Local buyer: `buyer_demo`, seller: `seller_demo`; initial development password:
+`Demo-Only-2026!` (or the configured seed password). Admin: create your own account
+with Django `createsuperuser`; use the backend `/admin/` URL.
