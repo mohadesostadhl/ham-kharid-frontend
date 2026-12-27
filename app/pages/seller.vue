@@ -72,6 +72,19 @@ async function advance(order: Order) {
     busy.value = null
   }
 }
+async function finalize(campaign: Campaign) {
+  busy.value = campaign.id
+  actionError.value = ''
+  try {
+    await request(`/campaigns/${campaign.id}/finalize/`, 'POST')
+    success.value = 'جشنواره نهایی شد؛ سفارش‌های آن در بخش سفارش‌ها قابل پیگیری هستند.'
+    await refresh()
+  } catch (e) {
+    actionError.value = (e as Error).message
+  } finally {
+    busy.value = null
+  }
+}
 async function changePage(delta: number) {
   page.value += delta
   await refresh()
@@ -224,7 +237,17 @@ async function changePage(delta: number) {
                       @click="publish(campaign)"
                     >
                       {{ busy === campaign.id ? 'در حال انتشار…' : 'انتشار جشنواره' }}</button
-                    ><NuxtLink v-else :to="`/campaigns/${campaign.id}`" class="text-link"
+                    ><button
+                      v-else-if="['active', 'funded'].includes(campaign.status)"
+                      class="button secondary compact"
+                      :disabled="busy !== null"
+                      @click="finalize(campaign)"
+                    >
+                      نهایی‌سازی جشنواره</button
+                    ><NuxtLink
+                      v-if="campaign.status !== 'draft'"
+                      :to="`/campaigns/${campaign.id}`"
+                      class="text-link"
                       >مشاهده</NuxtLink
                     >
                   </td>

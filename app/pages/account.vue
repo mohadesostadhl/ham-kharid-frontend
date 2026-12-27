@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { navigateTo, useRoute } from '#imports'
 import { useApi } from '~/composables/useApi'
 import { useResource } from '~/composables/useResource'
@@ -10,7 +10,10 @@ const route = useRoute()
 onMounted(() => {
   if (route.hash === '#wallet') navigateTo('/profile#wallet', { replace: true })
 })
-const tab = ref('reservations')
+const tab = ref(route.query.tab === 'orders' ? 'orders' : 'reservations')
+watch(tab, (value) =>
+  navigateTo({ path: route.path, query: { ...route.query, tab: value } }, { replace: true }),
+)
 const selected = ref<Reservation | null>(null)
 const busy = ref(false)
 const actionError = ref('')
