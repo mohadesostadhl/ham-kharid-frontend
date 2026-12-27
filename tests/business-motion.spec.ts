@@ -24,8 +24,8 @@ test('artistic pointer effects respond on desktop and stop with reduced motion',
   await expect(page.locator('.business-stardust')).toBeHidden()
   expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
   await page.mouse.move(200, 200)
-  await expect(card).not.toHaveClass(/is-tilting/)
-  await expect(page.locator('.business-page')).not.toHaveClass(/art-pointer-active/)
+  expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
+  await expect(page.locator('.business-stardust')).toBeHidden()
   expect(errors).toEqual([])
 })
 
