@@ -250,6 +250,7 @@ const roadmap = [
 
 <template>
   <div ref="businessRoot" class="business-page container">
+    <BusinessAtmosphere />
     <div class="business-reading-track" aria-hidden="true">
       <span :style="{ transform: `scaleX(${progress})` }"></span>
     </div>

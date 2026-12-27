@@ -1,6 +1,33 @@
 import { test, expect } from '@playwright/test'
 test.use({ launchOptions: { args: ['--disable-http2'] } })
 
+test('artistic pointer effects respond on desktop and stop with reduced motion', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/business')
+  const hero = page.locator('.business-hero-visual')
+  const original = await hero.evaluate((el) => getComputedStyle(el).transform)
+  await page.mouse.move(1100, 400)
+  await expect(page.locator('.business-page')).toHaveClass(/art-pointer-active/)
+  await expect.poll(() => hero.evaluate((el) => getComputedStyle(el).transform)).not.toBe(original)
+  await page.screenshot({ path: 'test-results/business-art-desktop.png', fullPage: false })
+  const card = page.locator('.business-card').first()
+  await card.scrollIntoViewIfNeeded()
+  const box = await card.boundingBox()
+  expect(box).toBeTruthy()
+  await page.mouse.move(box!.x + box!.width * 0.75, box!.y + box!.height * 0.3)
+  await expect(card).toHaveClass(/is-tilting/)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(card).not.toHaveClass(/is-tilting/)
+  await expect(page.locator('.business-stardust')).toBeHidden()
+  await page.mouse.move(200, 200)
+  await expect(page.locator('.business-page')).not.toHaveClass(/art-pointer-active/)
+  expect(errors).toEqual([])
+})
+
 test('funnel changes shape and economics, and scroll effects work on mobile', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   const errors: string[] = []
