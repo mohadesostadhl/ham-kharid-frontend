@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useApi } from '~/composables/useApi'
 import { useResource } from '~/composables/useResource'
 import type { Campaign, Category, Order, Paginated, Product } from '~/types'
@@ -23,6 +23,13 @@ const { data, loading, error, refresh } = useResource(async () => {
   return { campaigns, products, categories, orders }
 })
 const total = computed(() => data.value?.orders.reduce((sum, o) => sum + o.total, 0) || 0)
+watch(
+  () => user.value?.id,
+  () => {
+    form.value = ''
+    refresh()
+  },
+)
 async function saved() {
   const type = form.value
   form.value = ''
@@ -78,10 +85,15 @@ async function changePage(delta: number) {
       <div v-if="user?.role === 'seller'" class="button-row">
         <button
           class="button secondary compact"
+          :disabled="loading || !data"
           @click="form = form === 'product' ? '' : 'product'"
         >
           <AppIcon name="plus" :size="17" /> محصول جدید</button
-        ><button class="button compact" @click="form = form === 'campaign' ? '' : 'campaign'">
+        ><button
+          class="button compact"
+          :disabled="loading || !data"
+          @click="form = form === 'campaign' ? '' : 'campaign'"
+        >
           <AppIcon name="plus" :size="17" /> جشنوارهٔ جدید
         </button>
       </div>
@@ -98,10 +110,27 @@ async function changePage(delta: number) {
     <template v-else>
       <p v-if="success" class="alert success" role="status">{{ success }}</p>
       <p v-if="actionError" class="alert error" role="alert">{{ actionError }}</p>
+      <p v-if="data && !data.categories.length" class="alert info">
+        هنوز دسته‌بندی تعریف نشده است. ابتدا یک دسته‌بندی در مدیریت فروشنده اضافه کنید، سپس «تلاش
+        دوباره» را بزنید.
+      </p>
+      <div v-if="user?.role === 'seller'" class="button-row">
+        <a
+          class="button secondary compact"
+          href="https://ham-kharid-backend.vercel.app/admin/"
+          target="_blank"
+          rel="noopener"
+          >مدیریت فروشنده در جنگو</a
+        >
+        <button class="button secondary compact" :disabled="loading" @click="refresh">
+          تازه‌سازی اطلاعات
+        </button>
+      </div>
       <ProductForm
         v-if="form === 'product' && data"
         :categories="data.categories"
         @saved="saved"
+        @category-added="refresh"
         @close="form = ''"
       /><CampaignForm
         v-if="form === 'campaign' && data"

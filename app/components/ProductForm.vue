@@ -3,7 +3,7 @@ import { reactive, ref } from 'vue'
 import { useApi } from '~/composables/useApi'
 import type { Category } from '~/types'
 defineProps<{ categories: Category[] }>()
-const emit = defineEmits<{ saved: []; close: [] }>()
+const emit = defineEmits<{ saved: []; close: []; categoryAdded: [] }>()
 const { request } = useApi()
 const form = reactive({
   name: '',
@@ -15,6 +15,27 @@ const form = reactive({
 })
 const busy = ref(false)
 const error = ref('')
+const categoryName = ref('')
+const categorySlug = ref('')
+const categoryBusy = ref(false)
+async function addCategory() {
+  categoryBusy.value = true
+  error.value = ''
+  try {
+    const category = await request<Category>('/categories/', 'POST', {
+      name: categoryName.value.trim(),
+      slug: categorySlug.value.trim(),
+    })
+    form.category = String(category.id)
+    categoryName.value = ''
+    categorySlug.value = ''
+    emit('categoryAdded')
+  } catch (e) {
+    error.value = (e as Error).message
+  } finally {
+    categoryBusy.value = false
+  }
+}
 async function submit() {
   busy.value = true
   error.value = ''
@@ -42,6 +63,30 @@ async function submit() {
       </button>
     </div>
     <p v-if="error" class="alert error" role="alert">{{ error }}</p>
+    <details :open="!categories.length">
+      <summary>افزودن دسته‌بندی جدید</summary>
+      <form class="form-grid" @submit.prevent="addCategory">
+        <label class="field"
+          >نام دسته‌بندی<input v-model="categoryName" required maxlength="80"
+        /></label>
+        <label class="field"
+          >شناسه انگلیسی دسته‌بندی<input
+            v-model="categorySlug"
+            required
+            maxlength="50"
+            pattern="[-a-zA-Z0-9_]+"
+            placeholder="home-products"
+            dir="ltr"
+        /></label>
+        <button class="button secondary" :disabled="categoryBusy">
+          {{ categoryBusy ? 'در حال ثبت…' : 'ثبت دسته‌بندی' }}
+        </button>
+      </form>
+    </details>
+    <p v-if="!categories.length" class="alert info">
+      برای ثبت محصول ابتدا باید دسته‌بندی اضافه شود. از لینک مدیریت فروشنده، بخش دسته‌بندی‌ها
+      استفاده کنید.
+    </p>
     <form class="form-grid" @submit.prevent="submit">
       <label class="field"
         >نام محصول<input
@@ -89,7 +134,7 @@ async function submit() {
         ></textarea>
       </label>
       <div class="button-row span-2">
-        <button class="button" :disabled="busy">
+        <button class="button" :disabled="busy || !categories.length">
           {{ busy ? 'در حال ذخیره…' : 'ذخیرهٔ محصول' }}<AppIcon name="check" :size="18" />
         </button>
       </div>
