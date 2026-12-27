@@ -18,7 +18,10 @@ const { data, loading, error, refresh } = useResource(async () => {
     request<Paginated<Campaign>>(`/campaigns/?mine=1&page=${page.value}`),
     request<Product[]>('/products/'),
     request<Category[]>('/categories/'),
-    request<Order[]>('/orders/'),
+    request<Order[]>('/orders/').catch((e: Error) => {
+      actionError.value = `دریافت سفارش‌ها ناموفق بود: ${e.message}`
+      return [] as Order[]
+    }),
   ])
   return { campaigns, products, categories, orders }
 })
