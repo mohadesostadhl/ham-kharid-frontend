@@ -10,6 +10,7 @@ export default defineNuxtConfig({
     '@fontsource/vazirmatn/600.css',
     '@fontsource/vazirmatn/700.css',
     '~/assets/main.css',
+    '~/assets/business-motion.css',
   ],
   app: {
     head: {

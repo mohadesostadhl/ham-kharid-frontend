@@ -101,7 +101,7 @@ test('signup, session persistence, logout and login through same-origin API', as
   await page.getByRole('button', { name: 'ورود به حساب', exact: true }).click()
   await expect(page).toHaveURL(/\/account$/)
   await page.goto('/business#delivery')
-  await expect(page.getByRole('heading', { name: 'پروندهٔ تکمیلی فازهای ۱ تا ۴' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'منطق یک خرید بهتر' })).toBeVisible()
   await page.goto('/policies')
   await expect(page.getByRole('heading', { name: 'حریم خصوصی', exact: true })).toBeVisible()
 })

@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-const audience = ref(1000)
-const interest = ref(30)
-const desire = ref(40)
-const action = ref(20)
 const scenarioGoals = [
   'تبدیل بازدیدکننده به مشتری یا عرضه‌کنندهٔ قابل شناسایی',
   'دسترسی امن و مداوم کاربر به عملیات و سوابق خودش',
@@ -18,15 +13,6 @@ const scenarioGoals = [
   'قابل پیگیری‌کردن پیشرفت انجام سفارش برای دو طرف',
   'نگهداری دادهٔ پایه و عرضه با کنترل نقش و مالکیت',
 ]
-const validFunnel = computed(
-  () =>
-    Number.isInteger(audience.value) &&
-    audience.value >= 0 &&
-    audience.value <= 1000000 &&
-    [interest.value, desire.value, action.value].every(
-      (value) => Number.isFinite(value) && value >= 0 && value <= 100,
-    ),
-)
 const scenarioDetails = [
   ['انتخاب نقش و ثبت نام و رمز؛ اعتبارسنجی؛ ایجاد حساب و نشست', 'User و session؛ هدایت به پنل نقش'],
   [
@@ -74,9 +60,6 @@ const scenarioDetails = [
     'دسته، محصول و جشنواره؛ فروشنده فقط داده‌های خودش را مدیریت می‌کند',
   ],
 ]
-const conversions = computed(() =>
-  Math.round((audience.value * interest.value * desire.value * action.value) / 1000000),
-)
 const scenarios = [
   ['S01', 'ثبت‌نام', 'مهمان', 'نام و نقش معتبر', 'نام تکراری یا رمز ضعیف رد شود', '/auth'],
   [
@@ -156,7 +139,7 @@ const channels = [
 </script>
 <template>
   <section id="delivery" class="business-section">
-    <h2>پروندهٔ تکمیلی فازهای ۱ تا ۴</h2>
+    <h2>منطق یک خرید بهتر</h2>
     <p>
       نوع ایده: ترکیبی؛ ترکیب بازارگاه B2C، جشنوارهٔ زمان‌دار و عرضهٔ محدود با قیمت عمده. ارزش
       کاربردی، خرید تعداد کم با مقایسه و پیگیری آسان است. ارزش مبادله‌ای، مبلغ کالا در برابر منفعت
@@ -164,7 +147,7 @@ const channels = [
       اعتبارسنجی نشده است.
     </p>
     <SavingsCalculator />
-    <h3>فاز سوم · نقشهٔ حضور دیجیتال</h3>
+    <h3>هر کانال، یک نقطهٔ ارتباط</h3>
     <div class="value-grid">
       <article v-for="channel in channels" :key="channel[0]" class="business-card">
         <h3>{{ channel[0] }}</h3>
@@ -178,29 +161,7 @@ const channels = [
       برندها وارد می‌شود و محتوای کوتاه و مقایسهٔ قیمت را ترجیح می‌دهد. این مشخصات فرض طراحی‌اند؛
       مصاحبهٔ میدانی ثبت‌شده نداریم.
     </p>
-    <h3>قیف AIDA و شبیه‌ساز آموزشی</h3>
-    <p>
-      آگاهی: محتوای آموزشی دربارهٔ قیمت واقعی؛ علاقه: صفحهٔ کالا؛ اشتیاق: مشاهدهٔ صرفه‌جویی و شرایط؛
-      اقدام: ورود، پیش‌فاکتور و رزرو. اعداد زیر سناریوی فرضی‌اند و آمار واقعی سایت نیستند.
-    </p>
-    <div class="form-grid">
-      <label class="field"
-        >بازدید فرضی<input v-model.number="audience" type="number" min="0" max="1000000"
-      /></label>
-      <label class="field"
-        >علاقه {{ interest }}٪<input v-model.number="interest" type="range" min="0" max="100"
-      /></label>
-      <label class="field"
-        >اشتیاق {{ desire }}٪<input v-model.number="desire" type="range" min="0" max="100"
-      /></label>
-      <label class="field"
-        >اقدام {{ action }}٪<input v-model.number="action" type="range" min="0" max="100"
-      /></label>
-    </div>
-    <p v-if="!validFunnel" class="alert error" role="alert">
-      بازدید باید عدد صحیح بین صفر و یک میلیون و نرخ‌ها بین صفر و صد باشند.
-    </p>
-    <p v-else role="status">خرید برآوردی: {{ conversions }}</p>
+    <MarketingFunnel />
     <article class="business-card">
       <h3>نمونهٔ محتوای درون‌گرا: تخفیف واقعی را چطور تشخیص دهیم؟</h3>
       <p>
@@ -260,7 +221,7 @@ const channels = [
         </tbody>
       </table>
     </div>
-    <h3>فاز چهارم · روایت بازنگری با زبان تردید</h3>
+    <h3>چطور به این نقطه رسیدیم؟</h3>
     <p>
       در نسخهٔ نخست، مسئله بر تجمیع سفارش کسب‌وکارهای کوچک بنا شده بود. با روشن‌شدن موضوع، مخاطب به
       مصرف‌کنندهٔ نهایی تغییر کرد و جشنوارهٔ محدود برند جای آن را گرفت. ممکن است قیمت بهتر موجب
@@ -278,11 +239,6 @@ const channels = [
       پرداخت واقعی، فرایند مرجوعی و سنجش تکرار خرید. گلوگاه‌ها: رقابت هم‌زمان برای آخرین موجودی،
       اتصال دیتابیس، پردازش مهلت‌ها و هزینهٔ جذب. ریسک‌ها: کیفیت کالا، تأخیر ارسال، اختلاف قیمت و
       اتکای بیش‌ازحد به تخفیف.
-    </p>
-    <p>
-      استقرار عمومی و حساب نمونه موجود است. زمان نوبت، تمرین دفاع هشت‌دقیقه‌ای و رعایت فریز چهار
-      ساعت پیش از ارائه باید توسط صاحب پروژه تأیید شوند. راهنمای تکمیل مشخصات دانشجو در README هر
-      مخزن آمده است.
     </p>
   </section>
 </template>

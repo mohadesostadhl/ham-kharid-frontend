@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useBusinessMotion } from '~/composables/useBusinessMotion'
+const businessRoot = ref<HTMLElement | null>(null)
+const { progress, activeSection } = useBusinessMotion(businessRoot)
 const toc = [
   { id: 'idea', label: 'ایده' },
-  { id: 'delivery', label: 'فازهای تکمیلی و سناریوها' },
+  { id: 'delivery', label: 'رشد و تجربهٔ خرید' },
   { id: 'value', label: 'ارزش پیشنهادی' },
   { id: 'intermediary', label: 'واسطه‌گری ارزش‌آفرین' },
   { id: 'friction', label: 'اصطکاک مسئله' },
@@ -70,7 +73,7 @@ const revenueStreams = [
     'امکانات تحلیلی و ساخت جشنواره‌های بیشتر برای برندهای حرفه‌ای',
     'پس از شکل‌گیری فروش تکرارشونده',
   ],
-  ['خدمات ویژه', 'گزارش فروش، اولویت نمایش یا خدمات تبلیغاتی', 'در فازهای بعدی و جدا از قیمت کالا'],
+  ['خدمات ویژه', 'گزارش فروش، اولویت نمایش یا خدمات تبلیغاتی', 'در آینده و جدا از قیمت کالا'],
 ]
 const competitors = [
   [
@@ -246,7 +249,10 @@ const roadmap = [
 </script>
 
 <template>
-  <div class="business-page container">
+  <div ref="businessRoot" class="business-page container">
+    <div class="business-reading-track" aria-hidden="true">
+      <span :style="{ transform: `scaleX(${progress})` }"></span>
+    </div>
     <section class="business-hero">
       <div class="business-hero-copy">
         <div class="eyebrow"><AppIcon name="sparkles" :size="16" /> روایت بازارگاه B2C هم‌خرید</div>
@@ -256,7 +262,7 @@ const roadmap = [
           می‌کنند و مصرف‌کنندگان می‌توانند با تعداد کمتر خرید کنند.
         </p>
         <div class="button-row">
-          <NuxtLink class="button secondary" to="/delivery">وضعیت تحویل چهار فاز</NuxtLink>
+          <a class="button secondary" href="#growth-lab">آزمایشگاه رشد</a>
           <a class="button" href="#idea">شروع مطالعه <AppIcon name="arrow" :size="18" /></a>
           <NuxtLink class="button secondary" to="/">مشاهده دموی واقعی</NuxtLink>
         </div>
@@ -279,7 +285,13 @@ const roadmap = [
     </section>
 
     <nav class="business-toc" aria-label="فهرست پروندهٔ تحلیل B2C">
-      <a v-for="item in toc" :key="item.id" :href="`#${item.id}`">{{ item.label }}</a>
+      <a
+        v-for="item in toc"
+        :key="item.id"
+        :href="`#${item.id}`"
+        :aria-current="activeSection === item.id ? 'location' : undefined"
+        >{{ item.label }}</a
+      >
     </nav>
 
     <section id="idea" class="business-section">
