@@ -1,5 +1,23 @@
 # Hamkharid web
 
+## مشخصات تحویل — این قسمت را دانشجو تکمیل کند
+
+- نام و نام خانوادگی: **تکمیل شود**
+- شماره دانشجویی: **تکمیل شود**
+- زمان نوبت ارائه و منطقه زمانی: **تکمیل شود**
+- آخرین زمان مجاز تغییر کد: چهار ساعت قبل از نوبت بالا.
+- عنوان: هم‌خرید؛ بازارگاه B2C جشنواره‌های محدود با خرید تعداد کم و قیمت عمده.
+- سایت: https://ham-kharid-frontend.vercel.app/
+- پرونده: https://ham-kharid-frontend.vercel.app/business
+- وضعیت چهار فاز: https://ham-kharid-frontend.vercel.app/delivery
+- مخزن: https://github.com/mohadesostadhl/ham-kharid-frontend
+- Backend: https://github.com/mohadesostadhl/ham-kharid-backend
+- حساب فروشندهٔ نمونه آنلاین: `catalog_demo` / `Hamkharid-Sample-2026!`.
+  خریدار آزمایشی را از `/auth?mode=signup` بسازید؛ شارژ فقط نمایشی است.
+  ورود همان فروشنده به https://ham-kharid-backend.vercel.app/admin/ ممکن است؛
+  دسترسی او به داده‌های خودش محدود است. حساب superuser متعلق به مالک پروژه است.
+- راهنمای مسیرهای آزمون: [CHECKOUT_GUIDE.md](CHECKOUT_GUIDE.md).
+
 Persian RTL marketplace, built with Nuxt, Vue Composition API, and TypeScript.
 Independent local Git repository. Backend: sibling `../backend`.
 
@@ -35,7 +53,7 @@ debit. Start the backend deadline worker to finalize expired campaigns. All mone
 is fictional; no banking or card details are used.
 
 The backend repository contains the shared `docs/` directory, including the setup,
-API, design system, and testing guides. No hosting or remote publishing is configured.
+API, design system, and testing guides. GitHub pushes deploy automatically to Vercel.
 
 # Final delivery
 
