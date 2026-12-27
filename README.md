@@ -39,7 +39,7 @@ npm.cmd run preview
 ```
 
 With both servers running and the fictional dataset seeded, execute
-`npm.cmd run test:e2e`. The ten integration tests use installed Microsoft Edge,
+`npm.cmd run test:e2e`. The integration tests use installed Microsoft Edge,
 cover seller/buyer/order flows and mobile accessibility, and generate an HTML report
 at `playwright-report/index.html`. They create uniquely named fictional records.
 
