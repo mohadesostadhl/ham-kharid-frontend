@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test'
 
+test.use({ launchOptions: { args: ['--disable-http2'] } })
+
 test('seller creates category, product and festival, then enters scoped Django admin', async ({
   page,
   context,
