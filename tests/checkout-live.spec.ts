@@ -28,7 +28,7 @@ test('live buyer wallet, festival purchase, final order and seller shipment', as
   }
   await signup(seller, 'seller')
   const auth = await (await seller.request.get(`${api}/auth/session/`)).json()
-  const headers = { 'X-CSRFToken': auth.csrf_token }
+  const headers = { 'X-CSRFToken': auth.csrf_token, Referer: `${api}/` }
   const categories = await (await seller.request.get(`${api}/categories/`)).json()
   let category = categories[0]
   if (!category) {

@@ -9,18 +9,18 @@ test('populate an explicitly fictional, repeatable demonstration catalog', async
   const session = await (await client.get(`${api}/auth/session/`)).json()
   const account = { username: 'catalog_demo', password: 'Hamkharid-Sample-2026!' }
   let response = await client.post(`${api}/auth/signup/`, {
-    headers: { 'X-CSRFToken': session.csrf_token },
+    headers: { 'X-CSRFToken': session.csrf_token, Referer: `${api}/` },
     data: { ...account, role: 'seller', display_name: 'فروشگاه نمونه هم‌خرید' },
   })
   if (response.status() === 400)
     response = await client.post(`${api}/auth/login/`, {
-      headers: { 'X-CSRFToken': session.csrf_token },
+      headers: { 'X-CSRFToken': session.csrf_token, Referer: `${api}/` },
       data: account,
     })
   expect(response.ok()).toBeTruthy()
   const auth = await response.json()
   expect(auth.user.role).toBe('seller')
-  const headers = { 'X-CSRFToken': auth.csrf_token }
+  const headers = { 'X-CSRFToken': auth.csrf_token, Referer: `${api}/` }
   const categories = await (await client.get(`${api}/categories/`)).json()
   let category = categories.find((item: { slug: string }) => item.slug === 'catalog-demo')
   if (!category)
