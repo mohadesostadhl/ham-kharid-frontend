@@ -60,7 +60,10 @@ onMounted(() => {
       frame = requestAnimationFrame(tick)
   }
   const move = (event: PointerEvent) => {
-    if (motion.matches || !mouse.matches || event.pointerType !== 'mouse') return
+    if (motion.matches || !mouse.matches || event.pointerType !== 'mouse') {
+      stop()
+      return
+    }
     targetX = event.clientX
     targetY = event.clientY
     root.classList.add('art-pointer-active')
