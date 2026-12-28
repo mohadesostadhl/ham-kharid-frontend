@@ -6,6 +6,18 @@
   --pointer-x: 50vw;
   --pointer-y: 30vh;
 }
+.business-page table,
+.business-page .comparison-wrap {
+  direction: rtl;
+}
+.business-page th,
+.business-page td {
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+.value-types {
+  margin-top: 24px;
+}
 .business-art-backdrop {
   position: fixed;
   inset: 0;

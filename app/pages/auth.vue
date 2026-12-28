@@ -13,6 +13,13 @@ const busy = ref(false)
 const error = ref('')
 const destination = computed(() => {
   const value = route.query.redirect
+  if (
+    typeof value === 'string' &&
+    ((value.startsWith('/seller') && user.value?.role !== 'seller') ||
+      (value.startsWith('/account') && user.value?.role === 'seller') ||
+      value.startsWith('/auth'))
+  )
+    return user.value?.role === 'seller' ? '/seller' : '/account'
   return typeof value === 'string' &&
     value.startsWith('/') &&
     !value.startsWith('//') &&
@@ -23,11 +30,12 @@ const destination = computed(() => {
       : '/account'
 })
 async function submit() {
+  if (busy.value) return
   error.value = ''
   busy.value = true
   try {
     await authenticate(signup.value ? 'signup' : 'login', {
-      username: username.value,
+      username: username.value.trim(),
       password: password.value,
       ...(signup.value ? { display_name: displayName.value, role: role.value } : {}),
     })

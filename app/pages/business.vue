@@ -77,22 +77,22 @@ const revenueStreams = [
 ]
 const competitors = [
   [
-    'فروشگاه فیزیکی',
-    'دسترسی فوری و امکان مشاهدهٔ کالا',
-    'قیمت بالاتر و تخفیف‌های محدود',
-    'قیمت جشنواره و مقایسهٔ شفاف آنلاین',
+    'Alibaba.com — مرجع عمده‌فروشی B2B',
+    'جست‌وجوی محصول و تولیدکننده و خدمات تأمین بین‌المللی',
+    'برای خرید کم‌تعداد مصرف‌کننده، باید شرایط هر تأمین‌کننده و حمل بررسی شود؛ رقیب مستقیم داخلی نیست',
+    'تمرکز هم‌خرید بر جشنوارهٔ B2C و خرید تعداد کم در بازار هدف داخلی',
   ],
   [
-    'فروشگاه آنلاین عمومی',
-    'تنوع کالا و خرید آسان',
-    'تخفیف و ظرفیت جشنواره همیشه شفاف نیست',
-    'جشنوارهٔ محدود با قیمت عمده',
+    'دیجی‌کالا',
+    'جست‌وجو، دسته‌بندی متنوع کالا و پیشنهادهای خرید',
+    'کاربر باید قیمت و شرایط کالای انتخابی را مقایسه کند؛ ارزان‌تر بودن هم‌خرید اثبات نشده است',
+    'تمرکز نسخهٔ پیشنهادی بر ظرفیت و مهلت جشنواره در یک مسیر ساده',
   ],
   [
-    'شبکه‌های اجتماعی برندها',
-    'ارتباط مستقیم و محتوای جذاب',
-    'پیگیری سفارش و ظرفیت پراکنده است',
-    'مسیر یکپارچهٔ کشف تا خرید',
+    'باسلام',
+    'بازار غرفه‌ها، ارتباط مستقیم، تخفیف، پرداخت امن و بازگشت وجه اعلام‌شده در سایت',
+    'مقایسهٔ نهایی به کالا و غرفه بستگی دارد؛ نبود خرید عمده یا تخفیف به این رقیب نسبت داده نمی‌شود',
+    'آزمون یک مدل متمرکز جشنواره‌ای؛ برتری عملکرد یا قیمت هنوز نیازمند شواهد است',
   ],
   [
     'هم‌خرید',
@@ -399,13 +399,39 @@ const roadmap = [
           <p>{{ item[1] }}</p>
         </article>
       </div>
+      <div class="economics-grid value-types">
+        <article class="business-card">
+          <h3>ارزش کاربردی: چه منفعتی می‌گیرم؟</h3>
+          <p>
+            مصرف‌کننده تعداد موردنیاز خود را انتخاب می‌کند، قیمت و ظرفیت و مهلت را می‌بیند و وضعیت
+            خرید را پیگیری می‌کند. صرفه‌جویی زمان و کاهش ابهام منفعت عملیاتی‌اند؛ مقدار واقعی آن‌ها
+            هنوز با کاربر اندازه‌گیری نشده است.
+          </p>
+        </article>
+        <article class="business-card">
+          <h3>ارزش مبادله‌ای: در برابر چه چیزی می‌پردازم؟</h3>
+          <p>
+            مبلغ کالا و هزینهٔ نهایی در برابر منفعت مصرفی مبادله می‌شود. در مدل پیشنهادی، فروشنده
+            برای فروش موفق کارمزد می‌دهد؛ مبلغ و نرخ واقعی باید پیش از اجرا شفاف و با حاشیهٔ سود او
+            سازگار باشند. در MVP فقط اعتبار نمایشی جابه‌جا می‌شود.
+          </p>
+        </article>
+        <article class="business-card">
+          <h3>ارزش خرید: منفعت خالص چقدر است؟</h3>
+          <p>
+            منفعت ادراک‌شدهٔ کالا و راحتی خرید، منهای قیمت، هزینهٔ ارسال، زمان انتظار و ریسک. مثال
+            فرضی: قیمت عادی ۱۲۰ هزار و قیمت جشنواره ۹۵ هزار، با ۵ هزار هزینهٔ اضافی ارسال، صرفه‌جویی
+            پولی ۲۰ هزار تومان دارد؛ این عدد تضمین رضایت یا تقاضای واقعی نیست.
+          </p>
+        </article>
+      </div>
     </section>
 
     <section id="intermediary" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
           <div class="section-kicker">۰۴ · نقش واسطه</div>
-          <h2>واسطهٔ ارزش‌آفرین، نه دلال غیرمولد</h2>
+          <h2>تحلیل واسطه‌گری و ارزش‌آفرینی پلتفرم</h2>
         </div>
         <p>پلتفرم زمانی ارزش می‌سازد که هزینهٔ هماهنگی و ریسک را واقعاً کاهش دهد.</p>
       </div>
@@ -430,12 +456,19 @@ const roadmap = [
         </table>
       </div>
       <div class="anti-circumvention">
+        <h3>تفاوت با دلال غیرمولد</h3>
+        <p>
+          اگر سامانه فقط قیمت را افزایش دهد و هماهنگی، شفافیت یا ریسک را بهتر نکند، ارزش افزودهٔ آن
+          قابل دفاع نیست. هم‌خرید با کنترل ظرفیت، ثبت رزرو و سابقهٔ خرید، بخشی از هزینهٔ هماهنگی را
+          هدف می‌گیرد؛ کاهش هزینهٔ واقعی باید در پایلوت سنجیده شود.
+        </p>
         <h3>بازدارنده‌های دور زدن پلتفرم</h3>
         <ul>
           <li>ثبت جشنواره، قیمت، ظرفیت، مهلت و سابقهٔ خرید در سامانه.</li>
-          <li>نمایش اطلاعات تماس مستقیم فقط در محدودهٔ لازم برای عملیات.</li>
-          <li>ارائهٔ ارزش متمایز مانند مقایسه، پیش‌فاکتور، پیگیری و حل اختلاف.</li>
-          <li>امتیازدهی و سابقهٔ عملکرد برند برای خریدهای بعدی.</li>
+          <li>اکنون: پیش‌فاکتور، کنترل ظرفیت و پیگیری سوابق، مزیت ماندن در سامانه‌اند.</li>
+          <li>
+            پیشنهاد آینده: امتیازدهی برند، تضمین کیفیت و حل اختلاف؛ این امکانات هنوز عملیاتی نیستند.
+          </li>
         </ul>
       </div>
     </section>
@@ -443,7 +476,7 @@ const roadmap = [
     <section id="maturity" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۳ · واقع‌بینی در اجرا</div>
+          <div class="section-kicker">۰۵ · واقع‌بینی در اجرا</div>
           <h2>بلوغ ایده</h2>
         </div>
         <p>این صفحه یک تحلیل دانشگاهی است؛ اعتبارسنجی بازار هنوز باید با آزمون واقعی انجام شود.</p>
@@ -471,7 +504,7 @@ const roadmap = [
     <section id="radar" class="business-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۴ · ارزیابی ایدهٔ بالغ</div>
+          <div class="section-kicker">۰۶ · ارزیابی ایدهٔ بالغ</div>
           <h2>رادار ۸ پرسش</h2>
           <a
             class="text-link"
@@ -496,7 +529,7 @@ const roadmap = [
     <section id="boundaries" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۵ · دامنهٔ محصول</div>
+          <div class="section-kicker">۰۷ · دامنهٔ محصول</div>
           <h2>مرز فرایندهای آنلاین و آفلاین</h2>
         </div>
         <p>پلتفرم هماهنگ‌کنندهٔ اطلاعات و تقاضاست، نه مالک کالا یا مجری ارسال.</p>
@@ -528,7 +561,7 @@ const roadmap = [
     <section id="canvas" class="business-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۶ · مدل بازارگاه</div>
+          <div class="section-kicker">۰۸ · مدل بازارگاه</div>
           <h2>بوم مدل کسب‌وکار B2C</h2>
         </div>
         <p>نه قطعهٔ اصلی مدل بازارگاه B2C هم‌خرید در یک نگاه.</p>
@@ -567,7 +600,7 @@ const roadmap = [
     <section id="revenue" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۷ · معماری درآمد</div>
+          <div class="section-kicker">۰۹ · معماری درآمد</div>
           <h2>جریان‌های درآمدی</h2>
         </div>
         <p>مدل درآمد باید با رفتار بازار هدف و زمان تحقق ارزش هماهنگ باشد.</p>
@@ -599,7 +632,7 @@ const roadmap = [
     <section id="market" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۷ · بازار هدف</div>
+          <div class="section-kicker">۱۰ · بازار هدف</div>
           <h2>بازار و مشتری</h2>
         </div>
         <p>تمرکز اولیه روی خریدارانی است که نیاز تکرارشونده و حجم محدود دارند.</p>
@@ -639,7 +672,7 @@ const roadmap = [
     <section id="validation" class="business-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۶ · اعتبارسنجی اولیه</div>
+          <div class="section-kicker">۱۱ · اعتبارسنجی اولیه</div>
           <h2>شواهد، فرضیه‌ها و آزمون بعدی</h2>
         </div>
         <p>در این نسخه، دادهٔ ساختگی با مصاحبهٔ واقعی اشتباه گرفته نشده است.</p>
@@ -669,7 +702,7 @@ const roadmap = [
     <section id="competition" class="business-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۰۹ · جایگاه پیشنهادی</div>
+          <div class="section-kicker">۱۲ · جایگاه پیشنهادی</div>
           <h2>رقبا و گزینه‌های جایگزین</h2>
         </div>
         <p>این مقایسه کیفی است و ادعای رتبه‌بندی یا داده بازار ندارد.</p>
@@ -695,15 +728,18 @@ const roadmap = [
         </table>
       </div>
       <p class="source-note">
-        رقبای این جدول «الگوهای جایگزین خرید» هستند، نه نام شرکت‌های مشخص؛ برای ادعای دقیق درباره
-        شرکت‌ها باید بازار هدف و منابع معتبر جداگانه بررسی شود.
+        بررسی کیفی در ۲۸ دسامبر ۲۰۲۶ از صفحات رسمی:
+        <a href="https://www.alibaba.com/" target="_blank" rel="noopener">Alibaba.com</a>،
+        <a href="https://www.digikala.com/" target="_blank" rel="noopener">دیجی‌کالا</a> و
+        <a href="https://basalam.com/" target="_blank" rel="noopener">باسلام</a>. ستون محدودیت‌ها
+        تحلیل تناسب با نیاز مخاطب است، نه رتبه‌بندی یا ادعای نقص قطعی رقبا.
       </p>
     </section>
 
     <section id="marketing" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۱۰ · رسیدن به مشتری</div>
+          <div class="section-kicker">۱۳ · رسیدن به مشتری</div>
           <h2>طراحی و بازاریابی</h2>
         </div>
         <p>اعتماد، شفافیت و شروع کوچک سه اصل ورود به بازار هستند.</p>
@@ -751,7 +787,7 @@ const roadmap = [
     <section id="economics" class="business-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۱۱ · منطق مالی</div>
+          <div class="section-kicker">۱۴ · منطق مالی</div>
           <h2>مدل درآمدی و هزینه</h2>
         </div>
         <p>اعداد این بخش صرفاً نمونه محاسباتی‌اند و پیش‌بینی مالی نیستند.</p>
@@ -793,7 +829,7 @@ const roadmap = [
     <section id="value-chain" class="business-section soft-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۱۲ · نقش پلتفرم</div>
+          <div class="section-kicker">۱۵ · نقش پلتفرم</div>
           <h2>واسطه‌گری و زنجیره ارزش</h2>
         </div>
         <p>پلتفرم مالک کالا نیست؛ هماهنگ‌کننده تقاضا، اطلاعات و فرایند سفارش است.</p>
@@ -830,7 +866,7 @@ const roadmap = [
     <section id="demo" class="business-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۱۳ · تجربه محصول</div>
+          <div class="section-kicker">۱۶ · تجربه محصول</div>
           <h2>دموی محصول</h2>
         </div>
         <p>مسیر محصول از نگاه یک مصرف‌کنندهٔ نهایی.</p>
@@ -885,7 +921,7 @@ const roadmap = [
     <section id="roadmap" class="business-section roadmap-section">
       <div class="business-section-heading">
         <div>
-          <div class="section-kicker">۱۴ · مسیر پیش‌رو</div>
+          <div class="section-kicker">۱۷ · مسیر پیش‌رو</div>
           <h2>نقشه راه توسعه</h2>
         </div>
         <p>هر مرحله باید با یادگیری مرحله قبل و شواهد واقعی بازار ادامه پیدا کند.</p>

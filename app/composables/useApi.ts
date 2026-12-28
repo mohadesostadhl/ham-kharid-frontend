@@ -50,10 +50,13 @@ export function useApi() {
     }
   }
   async function authenticate(path: 'login' | 'signup', body: object) {
+    if (sessionRequest) await sessionRequest
     const result = await request<AuthState>(`/auth/${path}/`, 'POST', body)
-    user.value = result.user
     csrf.value = result.csrf_token
-    ready.value = true
+    await session()
+    if (!user.value || user.value.id !== result.user?.id) {
+      throw new Error('نشست ورود حفظ نشد. کوکی‌های سایت را فعال کنید و دوباره وارد شوید.')
+    }
   }
   async function logout() {
     const result = await request<AuthState>('/auth/logout/', 'POST')
