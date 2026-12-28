@@ -5,23 +5,23 @@ const businessRoot = ref<HTMLElement | null>(null)
 const { progress, activeSection } = useBusinessMotion(businessRoot)
 const toc = [
   { id: 'idea', label: 'ایده' },
-  { id: 'delivery', label: 'رشد و تجربهٔ خرید' },
+  { id: 'friction', label: 'اصطکاک مسئله' },
   { id: 'value', label: 'ارزش پیشنهادی' },
   { id: 'intermediary', label: 'واسطه‌گری ارزش‌آفرین' },
-  { id: 'friction', label: 'اصطکاک مسئله' },
   { id: 'maturity', label: 'بلوغ ایده' },
   { id: 'radar', label: 'رادار ۸ پرسش' },
   { id: 'boundaries', label: 'مرز فرایندها' },
-  { id: 'validation', label: 'اعتبارسنجی' },
   { id: 'canvas', label: 'بوم کسب‌وکار' },
   { id: 'revenue', label: 'جریان درآمد' },
   { id: 'market', label: 'بازار و مشتری' },
+  { id: 'validation', label: 'اعتبارسنجی' },
   { id: 'competition', label: 'رقبا' },
   { id: 'marketing', label: 'بازاریابی' },
   { id: 'economics', label: 'درآمد و هزینه' },
   { id: 'value-chain', label: 'زنجیره ارزش' },
   { id: 'demo', label: 'دموی محصول' },
   { id: 'roadmap', label: 'نقشه راه' },
+  { id: 'delivery', label: 'رشد و تجربهٔ خرید' },
 ]
 
 const selectedBmc = ref(0)
